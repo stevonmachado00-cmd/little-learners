@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Little Learners — My Writing Pad
 
-## Getting Started
+A simple, colourful educational web application designed for a four-year-old child to learn how to write English letters (`A–Z`, `a–z`) and numbers (`0–9`) by tracing dotted strokes.
 
-First, run the development server:
+## Tech Stack
 
+- **Framework:** Next.js (App Router), React, TypeScript
+- **Database:** MySQL 8.x with Prisma
+- **Handwriting Input:** SVG + Pointer Events (touch, stylus, mouse)
+
+## Installation
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and configure your MySQL 8.x connection string:
+   ```bash
+   cp .env.example .env
+   ```
+   Example `DATABASE_URL`:
+   ```env
+   DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/little_learners"
+   ```
+3. Generate the Prisma client and run the database migration:
+   ```bash
+   npx prisma generate
+   npx prisma migrate dev --name init
+   ```
+
+## Local Development
+
+Start the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks & Production Build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Lint: `npm run lint`
+- Production build: `npm run build`
+- Start production server: `npm run start`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Set `DATABASE_URL` in your hosting environment to your production MySQL 8.x instance.
+2. Run `npx prisma migrate deploy` during deployment.
+3. Build and start with `npm run build` and `npm run start`.
